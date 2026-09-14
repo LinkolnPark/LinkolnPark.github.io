@@ -1,278 +1,239 @@
 @import url(https://fonts.googleapis.com/css?family=Roboto:400,100,900);
 @import url(https://fonts.googleapis.com/css?family=Anton:400);
 @import url(https://fonts.googleapis.com/css?family=Impact:400);
-
 * {
-    -moz-box-sizing: inherit;
-    box-sizing: inherit;
-    -webkit-transition-property: all;
-    transition-property: all;
-    -webkit-transition-duration: .6s;
-    transition-duration: .6s;
-    -webkit-transition-timing-function: ease;
-    transition-timing-function: ease;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
 }
-
-html,
+html {
+	min-height: 100%;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
 body {
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-    height: 99%;
-    width: 99%;
+	margin: 8px;
+	min-height: 100%;
+	background: #000000;
+	font-family: "Anton", "Impact", Verdana;
+	font-weight: 400;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	overflow-x: hidden;
 }
-
-body {
-    background: #000000;
-    font-family: "Anton", "Impact", Verdana;
-    font-weight: 400;
+img {
+	max-width: 100%;
+	height: auto;
 }
-
 .buttons {
-    display: table;
-    height: 99%;
-    width: 99%;
+	display: table;
+	height: 99%;
+	width: 99%;
 }
-
 .container {
-    display: table-cell;
-    padding: 1em;
-    text-align: center;
-    vertical-align: middle;
+	display: table-cell;
+	padding: 1em;
+	text-align: center;
+	vertical-align: middle;
 }
-
 .h1subtitle {
-    font-size: clamp(15px, 5vw, 30px);
-    color: #ff0000;
-    font-weight: 900;
-    font-family: Verdana;
-    max-width: 90%;
+	font-size: clamp(15px, 5vw, 30px);
+	color: #ff0000;
+	font-weight: 900;
+	font-family: Verdana;
+	max-width: 90%;
 }
-
 .h2sections {
-    font-size: clamp(15px, 3vw, 22px);
-    color: #ff0000;
-    font-weight: 900;
-    font-family: Verdana;
-    max-width: 90%;
+	font-size: clamp(15px, 3vw, 22px);
+	color: #ff0000;
+	font-weight: 900;
+	font-family: Verdana;
+	max-width: 90%;
 }
-
-/* ESCALADO RELATIVO SEGUN CIERTOS ANCHOS DE VENTANA ESPECIFICOS 
-@media (min-width: 450px) {
-    h1.heading {
-        font-size: 1.75em;
-    }
-}
-
-@media (min-width: 760px) {
-    h1.heading {
-        font-size: 3.25em;
-    }
-}
-
-@media (min-width: 900px) {
-    h1.heading {
-        font-size: 4.25em;
-        margin: 0 0 0.5em;
-    }
-}*/
-
 .buttonlogo {
-    width: clamp(20px, 5vw, 35px);
-    color: #ff0000;
-    margin-right: 10px;
+	width: clamp(20px, 5vw, 35px);
+	color: #ff0000;
+	margin-right: 10px;
+	display: inline-block;
+	vertical-align: middle;
 }
-
 .btnfos {
-    color: #ff0000;
-    cursor: pointer;
-    display: block;
-    /*font-size: 30px;*/
-    font-size: clamp(15px, 6vw, 40px);
-    font-weight: 400;
-    line-height: 1;
-    padding-bottom: 15px;
-    padding-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
-    /*margin: 0 auto 2em;*/
-    /*margin: 20px;*/
-    margin-top: 20px;
-    margin-bottom: 40px;
-    /*max-width: 600px;*/
-    max-width: 80%;
-    /*max-width: calc(100% - 150px);*/
-    position: relative;
-    /*text-transform: uppercase;
-    vertical-align: middle;*/
-    text-decoration: none;
-    width: 100%;
+	color: #ff0000;
+	cursor: pointer;
+	display: block;
+	font-size: clamp(15px, 6vw, 40px);
+	font-weight: 400;
+	line-height: 1;
+	padding-bottom: 15px;
+	padding-top: 15px;
+	padding-left: 15px;
+	padding-right: 15px;
+	margin-top: 20px;
+	margin-bottom: 40px;
+	max-width: 80%;
+	position: relative;
+	text-decoration: none;
+	width: 100%;
+	/* MODIFICADO: reserva el espacio del borde para evitar desplazamientos */
+	border: 1px solid transparent;
+	/* MODIFICADO: transición exclusiva de los efectos del botón */
+	transition:
+		box-shadow 1250ms cubic-bezier(0.19, 1, 0.22, 1),
+		outline-offset 1250ms cubic-bezier(0.19, 1, 0.22, 1),
+		outline-color 1250ms cubic-bezier(0.19, 1, 0.22, 1),
+		text-shadow 1250ms cubic-bezier(0.19, 1, 0.22, 1),
+		border-color 1250ms cubic-bezier(0.19, 1, 0.22, 1);
 }
-
-/*
-@media (min-width: 400px) {
-    .btnfos {
-        display: inline-block;
-        margin-right: 2.5em;
-    }
-
-        .btnfos:nth-of-type(even) {
-            margin-right: 0;
-        }
+/* MODIFICADO: la transición está aquí para que también funcione en los títulos */
+.scroll-reveal {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	transition:
+		opacity 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) var(--reveal-delay, 0ms),
+		transform 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) var(--reveal-delay, 0ms);
 }
-
-@media (min-width: 600px) {
-    .btnfos:nth-of-type(even) {
-        margin-right: 2.5em;
-    }
-
-    .btnfos:nth-of-type(5) {
-        margin-right: 0;
-    }
-}*/
-
-/* Button 1 styles - NEGRO CON BORDE ROJO*/
-
+/* MODIFICADO: estado inicial casi invisible */
+.js .scroll-reveal {
+	opacity: 0;
+	transform: translate3d(0, 15px, 0);
+}
+/* MODIFICADO: fade in progresivo */
+.js .scroll-reveal.visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+/* Button 1 styles - NEGRO CON BORDE ROJO */
 .btnfos-1 {
-    border: 0 solid;
-    box-shadow: inset 0 0 20px rgba(255, 0, 0, 0);
-    outline: 1px solid;
-    outline-color: rgba(255, 0, 0, 0);
-    outline-offset: 0px;
-    text-shadow: none;
-    -webkit-transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    outline-color: rgba(255, 0, 0, 0.5);
-    outline-offset: 0px;
-    border-radius: 5px;
+	color: #ff0000;
+	background-color: #000000;
+	box-shadow: inset 0 0 20px rgba(255, 0, 0, 0);
+	outline: 1px solid;
+	outline-color: rgba(255, 0, 0, 0.5);
+	outline-offset: 0px;
+	text-shadow: none;
+	border-radius: 5px;
 }
-
-    .btnfos-1:hover {
-        border: 1px solid;
-        box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.7), 0 0 30px rgba(255, 0, 0, 0.5);
-        outline-offset: 15px;
-        outline-color: rgba(255, 0, 0, 0);
-        text-shadow: 1px 1px 2px #ff0000;
-    }
-
-
-/* Button 2 styles - ROJO*/
-
+.btnfos-1:hover {
+	/* MODIFICADO: borde visible sin modificar las dimensiones */
+	border-color: #ff0000;
+	box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.7), 0 0 30px rgba(255, 0, 0, 0.5);
+	outline-offset: 15px;
+	outline-color: rgba(255, 0, 0, 0);
+	text-shadow: 1px 1px 2px #ff0000;
+}
+/* Button 2 styles - ROJO */
 .btnfos-2 {
-    border: 0 solid;
-    color: #000000;
-    background-color: #ff0000;
-    box-shadow: inset 0 0 20px rgba(255, 0, 0, 0);
-    outline: 1px solid;
-    outline-color: rgba(255, 0, 0, 0);
-    outline-offset: 0px;
-    text-shadow: none;
-    -webkit-transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    outline-color: rgba(255, 0, 0, 0.5);
-    outline-offset: 0px;
-    border-radius: 5px;
+	color: #000000;
+	background-color: #ff0000;
+	box-shadow: inset 0 0 20px rgba(255, 0, 0, 0);
+	outline: 1px solid;
+	outline-color: rgba(255, 0, 0, 0.5);
+	outline-offset: 0px;
+	text-shadow: none;
+	border-radius: 5px;
 }
-
-    .btnfos-2:hover {
-        border: 1px solid;
-        box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
-        outline-offset: 15px;
-        outline-color: rgba(255, 0, 0, 0);
-        text-shadow: 1px 1px 2px #000000;
-    }
-
-/* Button 3 styles - BLANCO CON ANIMACION ANILLO ROJO*/
-
+.btnfos-2:hover {
+	/* MODIFICADO: borde visible sin provocar desplazamiento */
+	border-color: #ff0000;
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
+	outline-offset: 15px;
+	outline-color: rgba(255, 0, 0, 0);
+	text-shadow: 1px 1px 2px #000000;
+}
+/* Button 3 styles - BLANCO CON ONDA ROJA */
 .btnfos-3 {
-    border: 0 solid;
-    color: #000000;
-    background-color: #ffffff;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
-    outline: 1px solid;
-    outline-color: rgba(255, 255, 255, 0);
-    outline-offset: 0px;
-    text-shadow: none;
-    -webkit-transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    outline-color: rgba(255, 255, 255, 0.5);
-    outline-offset: 0px;
-    border-radius: 5px;
+	color: #000000;
+	background-color: #ffffff;
+	box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
+	outline: 1px solid;
+	outline-color: rgba(255, 255, 255, 0.5);
+	outline-offset: 0px;
+	text-shadow: none;
+	border-radius: 5px;
+	isolation: isolate;
 }
-
-    .btnfos-3:hover {
-        border: 1px solid;
-        box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
-        outline-offset: 15px;
-        outline-color: rgba(255, 255, 255, 0);
-        text-shadow: 1px 1px 2px #000000;
-    }
-
-    .btnfos-3:before {
-        content: '';
-        border-radius: 1000px;
-        min-width: calc(300px + 12px);
-        min-height: calc(60px + 12px);
-        border: 6px solid #ff0000;
-        box-shadow: 0 0 60px rgba(0,255,203,.64);
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        opacity: 0;
-        transition: all .3s ease-in-out 0s;
-    }
-
-    .btnfos-3::after {
-        content: '';
-        width: 30px;
-        height: 30px;
-        border-radius: 100%;
-        border: 6px solid #ff0000;
-        position: absolute;
-        z-index: -1;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        animation: ring 1.5s infinite;
-    }
-
-
+.btnfos-3:hover {
+	/* MODIFICADO: borde visible sin cambiar las dimensiones */
+	border-color: #ffffff;
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
+	outline-offset: 15px;
+	outline-color: rgba(255, 255, 255, 0);
+	text-shadow: 1px 1px 2px #000000;
+}
+/* MODIFICADO: mantiene el texto por encima de la onda */
+.btnfos-3 .btn-content {
+	position: relative;
+	z-index: 1;
+}
+/* MODIFICADO: onda fina de 1px */
+.btnfos-3::after {
+	content: '';
+	width: 30px;
+	height: 30px;
+	border-radius: 100%;
+	border: 1px solid #ff0000;
+	position: absolute;
+	z-index: 0;
+	pointer-events: none;
+	top: 50%;
+	left: 50%;
+	transform: translate3d(-50%, -50%, 0) scale(0.25);
+	opacity: 0;
+	animation: ring 1.7s ease-out infinite;
+}
+/* MODIFICADO: evita el salto/parpadeo al reiniciar la onda */
 @keyframes ring {
-    0% {
-        width: 30px;
-        height: 30px;
-        opacity: 1;
-    }
-
-    100% {
-        width: 300px;
-        height: 300px;
-        opacity: 0;
-    }
+	0%, 100% {
+		transform: translate3d(-50%, -50%, 0) scale(0.25);
+		opacity: 0;
+	}
+	10% {
+		opacity: 0.75;
+	}
+	70% {
+		transform: translate3d(-50%, -50%, 0) scale(8);
+		opacity: 0;
+	}
 }
-
-/* Button 4 styles - BLANCO (como el 3 pero sin animacion) */
-
+/* Button 4 styles - BLANCO */
 .btnfos-4 {
-    border: 0 solid;
-    color: #000000;
-    background-color: #ffffff;
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
-    outline: 1px solid;
-    outline-color: rgba(255, 255, 255, 0);
-    outline-offset: 0px;
-    text-shadow: none;
-    -webkit-transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
-    outline-color: rgba(255, 255, 255, 0.5);
-    outline-offset: 0px;
-    border-radius: 5px;
+	color: #000000;
+	background-color: #ffffff;
+	box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
+	outline: 1px solid;
+	outline-color: rgba(255, 255, 255, 0.5);
+	outline-offset: 0px;
+	text-shadow: none;
+	border-radius: 5px;
 }
-
-    .btnfos-4:hover {
-        border: 1px solid;
-        box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
-        outline-offset: 15px;
-        outline-color: rgba(255, 255, 255, 0);
-        text-shadow: 1px 1px 2px #000000;
-    }
+.btnfos-4:hover {
+	/* MODIFICADO: borde visible sin provocar desplazamiento */
+	border-color: #ffffff;
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, 1), 0 0 30px rgba(0, 0, 0, 0.5);
+	outline-offset: 15px;
+	outline-color: rgba(255, 255, 255, 0);
+	text-shadow: 1px 1px 2px #000000;
+}
+/* MODIFICADO: evita efectos hover pegados en pantallas táctiles */
+@media (hover: none), (pointer: coarse) {
+	.btnfos-1:hover,
+	.btnfos-2:hover,
+	.btnfos-3:hover,
+	.btnfos-4:hover {
+		border-color: transparent;
+		box-shadow: none;
+		outline-offset: 0;
+		outline-color: rgba(255, 0, 0, 0.5);
+		text-shadow: none;
+	}
+}
+/* MODIFICADO: respeta la reducción de movimiento del dispositivo */
+@media (prefers-reduced-motion: reduce) {
+	.js .scroll-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+	.btnfos-3::after {
+		animation: none;
+	}
+}
